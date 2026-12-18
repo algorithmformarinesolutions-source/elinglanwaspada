@@ -101,7 +101,7 @@ function renderWindCompass(windSpeed, windDirection) {
         windChart.innerHTML = `
             <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:228px; padding:6px;">
                 <div style="font-size:0.75rem; color:#68796d; text-align:center;">
-                    Dari <strong>${dirName} (${dir.id} / ${dir.en})</strong> Â· ${degNum.toFixed(0)}Â° menuju ${oppDir}
+                    Dari <strong>${dirName} (${dir.id} / ${dir.en})</strong> \u00B7 ${degNum.toFixed(0)}\u00B0 menuju ${oppDir}
                 </div>
 
                 <div style="position:relative; width:136px; height:136px; border-radius:50%; border:2px dashed #c8e6c9; background:#f4fbf5; display:flex; align-items:center; justify-content:center;">
@@ -157,7 +157,7 @@ async function loadWeather() {
 
         setTextIfExists(
             "windDirectionText",
-            `Dari ${directionName} (${windDirection.toFixed(0)}Â°)`
+            `Dari ${directionName} (${windDirection.toFixed(0)}\u00B0)`
         );
 
         setTextIfExists(
@@ -168,13 +168,13 @@ async function loadWeather() {
         const windDiff = Number(data.windDifference) || 0;
 
         if (windDiff > 0) {
-            setTextIfExists("windTrend", `â†‘ Naik ${windDiff.toFixed(2)} km/h dari 1 jam lalu`);
+            setTextIfExists("windTrend", `\u2191 Naik ${windDiff.toFixed(2)} km/h dari 1 jam lalu`);
             setClassIfExists("windTrend", "metric-trend trend-naik");
         } else if (windDiff < 0) {
-            setTextIfExists("windTrend", `â†“ Turun ${Math.abs(windDiff).toFixed(2)} km/h dari 1 jam lalu`);
+            setTextIfExists("windTrend", `\u2193 Turun ${Math.abs(windDiff).toFixed(2)} km/h dari 1 jam lalu`);
             setClassIfExists("windTrend", "metric-trend trend-turun");
         } else {
-            setTextIfExists("windTrend", "â†’ Stabil dari 1 jam terakhir");
+            setTextIfExists("windTrend", "\u2192 Stabil dari 1 jam terakhir");
             setClassIfExists("windTrend", "metric-trend trend-stabil");
         }
 
@@ -183,13 +183,13 @@ async function loadWeather() {
         const rainDiff = Number(data.rainDifference) || 0;
 
         if (rainDiff > 0) {
-            setTextIfExists("rainTrend", `â†‘ Naik ${rainDiff.toFixed(2)} mm dari 1 jam lalu`);
+            setTextIfExists("rainTrend", `\u2191 Naik ${rainDiff.toFixed(2)} mm dari 1 jam lalu`);
             setClassIfExists("rainTrend", "metric-trend trend-naik");
         } else if (rainDiff < 0) {
-            setTextIfExists("rainTrend", `â†“ Turun ${Math.abs(rainDiff).toFixed(2)} mm dari 1 jam lalu`);
+            setTextIfExists("rainTrend", `\u2193 Turun ${Math.abs(rainDiff).toFixed(2)} mm dari 1 jam lalu`);
             setClassIfExists("rainTrend", "metric-trend trend-turun");
         } else {
-            setTextIfExists("rainTrend", "â†’ Stabil dari 1 jam terakhir");
+            setTextIfExists("rainTrend", "\u2192 Stabil dari 1 jam terakhir");
             setClassIfExists("rainTrend", "metric-trend trend-stabil");
         }
 
@@ -260,13 +260,13 @@ async function loadClimate() {
         const humidityDiff = Number(data.humidityDifference) || 0;
 
         if (humidityDiff > 0) {
-            setTextIfExists("humidityTrend", `â†‘ Naik ${humidityDiff.toFixed(2)}% dari 1 jam lalu`);
+            setTextIfExists("humidityTrend", `\u2191 Naik ${humidityDiff.toFixed(2)}% dari 1 jam lalu`);
             setClassIfExists("humidityTrend", "metric-trend trend-naik");
         } else if (humidityDiff < 0) {
-            setTextIfExists("humidityTrend", `â†“ Turun ${Math.abs(humidityDiff).toFixed(2)}% dari 1 jam lalu`);
+            setTextIfExists("humidityTrend", `\u2193 Turun ${Math.abs(humidityDiff).toFixed(2)}% dari 1 jam lalu`);
             setClassIfExists("humidityTrend", "metric-trend trend-turun");
         } else {
-            setTextIfExists("humidityTrend", "â†’ Stabil dari 1 jam terakhir");
+            setTextIfExists("humidityTrend", "\u2192 Stabil dari 1 jam terakhir");
             setClassIfExists("humidityTrend", "metric-trend trend-stabil");
         }
 
@@ -279,13 +279,13 @@ async function loadClimate() {
         ) || 0;
 
         if (seaTempDiff > 0) {
-            setTextIfExists("seaTemperatureTrend", `â†‘ Naik ${seaTempDiff.toFixed(2)}Â°C dari 1 jam lalu`);
+            setTextIfExists("seaTemperatureTrend", `\u2191 Naik ${seaTempDiff.toFixed(2)}\u00B0C dari 1 jam lalu`);
             setClassIfExists("seaTemperatureTrend", "metric-trend trend-naik");
         } else if (seaTempDiff < 0) {
-            setTextIfExists("seaTemperatureTrend", `â†“ Turun ${Math.abs(seaTempDiff).toFixed(2)}Â°C dari 1 jam lalu`);
+            setTextIfExists("seaTemperatureTrend", `\u2193 Turun ${Math.abs(seaTempDiff).toFixed(2)}\u00B0C dari 1 jam lalu`);
             setClassIfExists("seaTemperatureTrend", "metric-trend trend-turun");
         } else {
-            setTextIfExists("seaTemperatureTrend", "â†’ Stabil dari 1 jam terakhir");
+            setTextIfExists("seaTemperatureTrend", "\u2192 Stabil dari 1 jam terakhir");
             setClassIfExists("seaTemperatureTrend", "metric-trend trend-stabil");
         }
 
@@ -582,10 +582,10 @@ function renderRobCalendar() {
     setTextIfExists(
         "calendarDataNote",
         Number.isFinite(threshold) && robForecast
-            ? "Prediksi pasang surut dari pipeline Python Â· Ambang " +
+            ? "Prediksi pasang surut dari pipeline Python \u00B7 Ambang " +
               threshold +
-              " cm Â· Klik tanggal untuk detail. Status berlaku untuk titik tersedia, bukan jaminan bebas rob."
-            : "Data prediksi belum tersedia Â· Klik tanggal untuk detail."
+              " cm \u00B7 Klik tanggal untuk detail. Status berlaku untuk titik tersedia, bukan jaminan bebas rob."
+            : "Data prediksi belum tersedia \u00B7 Klik tanggal untuk detail."
     );
 }
 
@@ -647,7 +647,7 @@ function updateRobAlert() {
             "robAlertDetail",
             "Tanggal terdekat: " +
             high[0].key +
-            " Â· Maksimum prediksi " +
+            " \u00B7 Maksimum prediksi " +
             high[0].info.max.toFixed(1) +
             " cm."
         );
@@ -663,7 +663,7 @@ function updateRobAlert() {
             "robAlertDetail",
             "Ambang " +
             robThreshold() +
-            " cm Â· " +
+            " cm \u00B7 " +
             days.length +
             " tanggal dengan data. Bukan jaminan bebas rob."
         );
@@ -688,7 +688,7 @@ window.showRobAlert = function () {
             ? "Tanggal berpotensi rob:\n" +
               high.map(day =>
                   day.key +
-                  " Â· maksimum " +
+                  " \u00B7 maksimum " +
                   day.info.max.toFixed(1) +
                   " cm"
               ).join("\n")
