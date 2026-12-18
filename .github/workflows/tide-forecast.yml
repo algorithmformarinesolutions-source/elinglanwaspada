@@ -103,3 +103,45 @@ jobs:
             Pasut_Tes_1_FULL_MONTH_FIX/output/07_tide_calendar.csv
           retention-days: 7
           if-no-files-found: error
+
+
+      - name: Upload CSV to Hostinger
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+          HOSTINGER_USER: ${{ secrets.HOSTINGER_USER }}
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/ews_hostinger
+          chmod 600 ~/.ssh/ews_hostinger
+
+          ssh-keyscan -p "$HOSTINGER_PORT" -t ed25519 "$HOSTINGER_HOST" > ~/.ssh/hostinger_known_hosts
+
+          ssh-keygen -lf ~/.ssh/hostinger_known_hosts | grep -F "SHA256:abLnoWXZI1iUGUvvToCd4BTKQ8vdTFv1nQon5mj0hq8"
+
+          mv ~/.ssh/hostinger_known_hosts ~/.ssh/known_hosts
+
+          TARGET="/home/$HOSTINGER_USER/domains/elinglanwaspada.com/tide-data"
+
+          scp -i ~/.ssh/ews_hostinger \
+            -P "$HOSTINGER_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            output/05_forecast_threshold.csv \
+            output/07_tide_calendar.csv \
+            "$HOSTINGER_USER@$HOSTINGER_HOST:$TARGET/"
+
+          ssh -i ~/.ssh/ews_hostinger \
+            -p "$HOSTINGER_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$HOSTINGER_USER@$HOSTINGER_HOST" \
+            "ls -lah '$TARGET' && test -s '$TARGET/05_forecast_threshold.csv' && test -s '$TARGET/07_tide_calendar.csv'"
+
+          echo "Upload CSV ke Hostinger berhasil."
+
