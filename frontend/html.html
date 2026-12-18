@@ -7,14 +7,16 @@
     <!-- Lucide Icons untuk ikon UI -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-:root {
-            --bg-dark: #ffffff; /* Latar belakang utama putih */
-            --card-bg: #f4fbf5; /* Latar belakang kartu putih kehijauan */
-            --card-inner: #e8f5e9; /* Hijau muda untuk elemen dalam */
-            --accent-blue: #28a745; /* Mengubah aksen utama menjadi hijau */
-            --text-main: #1a251e; /* Teks berwarna gelap agar terbaca */
-            --text-sub: #68796d; /* Teks sekunder berwarna abu-abu kehijauan */
-            --border-color: #c8e6c9; /* Garis batas hijau muda */
+        :root {
+            --bg-dark: #ffffff;
+            --card-bg: #f4fbf5;
+            --card-inner: #e8f5e9;
+            --accent-blue: #28a745;
+            --accent-green-dark: #15803d;
+            --accent-green-mid: #22c55e;
+            --text-main: #1a251e;
+            --text-sub: #68796d;
+            --border-color: #c8e6c9;
             --warning: #f59e0b;
             --danger: #ef4444;
             --success: #10b981;
@@ -31,17 +33,17 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            padding-top: 70px; /* Spacer untuk fixed header */
+            padding-top: 70px;
         }
 
         /* --- HEADER FIXED --- */
-    header {
+        header {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             height: 65px;
-            background-color: rgba(255, 255, 255, 0.95); /* Diubah ke putih transparan */
+            background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border-color);
             display: flex;
@@ -104,14 +106,14 @@
         }
 
         .badge-live.gangguan {
-        background: rgba(239, 68, 68, 0.15);
-        color: var(--danger);
-    }
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
 
-    .badge-live.gangguan .pulse-dot {
-        background-color: var(--danger);
-        box-shadow: 0 0 8px var(--danger);
-    }
+        .badge-live.gangguan .pulse-dot {
+            background-color: var(--danger);
+            box-shadow: 0 0 8px var(--danger);
+        }
 
         @keyframes pulse {
             0% { opacity: 1; }
@@ -126,7 +128,6 @@
             padding: 20px;
         }
 
-        /* Title Area */
         .page-header {
             margin-bottom: 24px;
         }
@@ -167,7 +168,7 @@
             background: var(--border-color);
         }
 
-        /* --- METRIC CARDS: 4 KOLOM SAMA BESAR --- */
+        /* --- METRIC CARDS: 4 KOLOM PALET HIJAU --- */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -181,14 +182,20 @@
             width: 100%;
             min-width: 0;
             height: 100%;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
+            background: linear-gradient(180deg, #f5fcf6 0%, #e7f6e9 100%);
+            border: 1px solid #bce3c0;
             border-radius: 12px;
             padding: 16px;
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(40, 167, 69, 0.08);
         }
 
         .metric-top {
@@ -206,6 +213,16 @@
             align-items: center;
             justify-content: center;
             border-radius: 8px;
+            background: rgba(34, 197, 94, 0.16);
+            color: #15803d;
+            border: 1px solid rgba(21, 128, 61, 0.18);
+        }
+
+        .metric-icon.perhatian,
+        .metric-icon.info,
+        .metric-icon.waspada {
+            background: rgba(34, 197, 94, 0.16);
+            color: #15803d;
         }
 
         .metric-icon svg {
@@ -213,84 +230,22 @@
             height: 22px;
         }
 
-        .metric-icon.perhatian {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--warning);
-        }
-
-        .metric-icon.info {
-            background: rgba(59, 130, 246, 0.15);
-            color: var(--info);
-        }
-
-        .metric-icon.waspada {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-        }
-
-        .status-badge.perhatian {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--warning);
-        }
-
-        .status-badge.info {
-            background: rgba(59, 130, 246, 0.15);
-            color: var(--info);
-        }
-
-        .status-badge.waspada {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--danger);
-        }
-
-        .metric-chart {
-            width: 100%;
-            margin-top: 8px;
-            flex: 1;
-            display: flex;
-            min-width: 0;
-        }
-
-        .metric-chart iframe {
-            display: block;
-            width: 100%;
-            height: 260px;
-            border: 1px solid #cccccc;
-            border-radius: 8px;
-            margin: 0;
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
-        }
-
-   .card-icon {
-            background: rgba(40, 167, 69, 0.15); /* Latar hijau muda transparan */
-            padding: 8px;
-            border-radius: 8px;
-            color: var(--accent-blue);
-        }
-
         .status-badge {
-            font-size: 0.75rem;
-            padding: 3px 8px;
-            border-radius: 10px;
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 999px;
             font-weight: 600;
+            background: rgba(22, 163, 74, 0.14);
+            color: #15803d;
+            border: 1px solid rgba(22, 163, 74, 0.25);
         }
-
-        .status-perhatian { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
-        .status-normal { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-        .status-info { background: rgba(59, 130, 246, 0.15); color: var(--info); }
-        .status-waspada { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
 
         .metric-label {
             font-size: 0.75rem;
-            color: var(--text-sub);
+            color: #2f5d3b;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-weight: 600;
         }
 
         .metric-sublabel {
@@ -300,8 +255,9 @@
         }
 
         .metric-value {
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             font-weight: 700;
+            color: #14532d;
             display: flex;
             align-items: baseline;
             gap: 4px;
@@ -310,41 +266,26 @@
         .metric-unit {
             font-size: 0.9rem;
             color: var(--text-sub);
-            font-weight: 400;
+            font-weight: 500;
         }
 
         .metric-trend {
             font-size: 0.75rem;
-            margin-top: 4px;
+            margin-top: 6px;
             display: flex;
             align-items: center;
             gap: 4px;
         }
 
-        #windDirectionText {
-    color: var(--accent-blue);
-    }
+        .trend-naik { color: #15803d !important; font-weight: 600; }
+        .trend-turun { color: #16a34a !important; font-weight: 600; }
+        .trend-stabil { color: #2f6f44 !important; font-weight: 600; }
 
-        .trend-up { color: var(--warning); }
-        .trend-down { color: var(--accent-blue); }
-
-        /* Warna trend dinamis */
-            .trend-naik {
-                color: #ef4444 !important;
-            }
-
-            .trend-turun {
-                color: #f59e0b !important;
-            }
-
-            .trend-stabil {
-                color: #3b82f6 !important;
-            }
-  .metric-desc {
+        .metric-desc {
             font-size: 0.75rem;
             color: var(--text-sub);
-            margin-top: 12px;
-            border-top: 1px solid rgba(0, 0, 0, 0.05); /* Garis batas gelap transparan */
+            margin-top: auto;
+            border-top: 1px solid rgba(21, 128, 61, 0.12);
             padding-top: 8px;
         }
 
@@ -361,13 +302,20 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .middle-grid .section-card {
+            margin-bottom: 0;
         }
 
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .section-title {
@@ -379,11 +327,12 @@
         }
 
         .toggle-group {
-            background: var(--bg-dark);
+            background: var(--card-inner);
+            border: 1px solid var(--border-color);
             padding: 3px;
             border-radius: 8px;
             display: flex;
-            gap: 2px;
+            gap: 3px;
         }
 
         .toggle-btn {
@@ -403,54 +352,72 @@
             font-weight: 600;
         }
 
-        /* Tidal Chart Visual Mockup */
-        .tidal-stats {
+        /* --- TIDE HIGH / LOW --- */
+        .tide-extremes {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            margin-bottom: 16px;
-            background: var(--card-inner);
-            padding: 12px;
-            border-radius: 8px;
-            text-align: center;
+            margin-bottom: 12px;
         }
 
-        .stat-item .val { font-size: 1.2rem; font-weight: 700; color: var(--accent-blue); }
-        .stat-item .lbl { font-size: 0.7rem; color: var(--text-sub); }
-
-        .chart-placeholder {
-            height: 160px;
-            width: 100%;
-            position: relative;
-            margin-bottom: 16px;
-        }
-
-        .alert-box {
-            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
-            border-radius: 8px; padding: 12px; display: flex; gap: 10px; font-size: 0.8rem; color: #fca5a5;
-        }
-        .rob-alert-banner { margin-top:12px; padding:12px 14px; border:1px solid #c8e6c9; border-radius:10px; background:#f2fbf4; color:#285d39; display:flex; flex-direction:column; gap:4px; font-size:.85rem; }
-        .rob-alert-banner.high { border-color:#e5a3a8; background:#fff1f2; color:#9f1239; }
-        .rob-alert-banner.pending { border-color:#e7d7a4; background:#fffbeb; color:#92400e; }
-
-        /* Wind Compass Vector Field Mockup */
-        .wind-map {
-            height: 220px;
-            background: var(--card-inner);
-            border-radius: 8px;
-            position: relative;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            grid-template-rows: repeat(4, 1fr);
+        .extreme-box {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
             align-items: center;
-            justify-items: center;
-            padding: 10px;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .extreme-box.high { border-left: 4px solid #15803d; }
+        .extreme-box.low { border-left: 4px solid #22c55e; }
+
+        .extreme-label {
+            font-size: 0.74rem;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .extreme-val {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .extreme-time {
+            font-size: 0.74rem;
+            color: var(--accent-green-dark);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .chart-wrap {
+            min-height: 265px;
+            background: #ffffff;
+            border: 1px solid #d8e4da;
+            border-radius: 8px;
+            padding: 8px;
+            overflow: hidden;
+        }
+
+        .rob-alert-banner {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid #c8e6c9;
+            border-radius: 10px;
+            background: #f2fbf4;
+            color: #285d39;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.85rem;
         }
 
         .wind-arrow {
             color: var(--accent-blue);
-            transform: rotate(45deg);
-            opacity: 0.8;
+            opacity: 0.85;
             transition: 0.3s;
         }
 
@@ -460,15 +427,176 @@
             margin-top: 12px;
             font-size: 0.7rem;
             color: var(--text-sub);
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
         }
 
-        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* --- WAVE CONDITION SECTION (HS & TS KECIL + STATUS HIGHLIGHT) --- */
+        .wave-panel {
+            display: grid;
+            grid-template-columns: auto auto 1.4fr 1.35fr;
+            align-items: center;
+            gap: 16px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .wave-circle-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .wave-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(160deg, #effaf2 0%, #d3f0dc 100%);
+            border: 2px solid #16a34a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
+        }
+
+        .wave-circle-code {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #15803d;
+            letter-spacing: 0.4px;
+        }
+
+        .wave-circle-val {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.15;
+            margin-top: 1px;
+        }
+
+        .wave-circle-caption {
+            font-size: 0.68rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .wave-status-pill {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1.5px solid #16a34a;
+            background: #dcfce7;
+            color: #14532d;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.14);
+        }
+
+        .wave-graph-box {
+            border: 1px solid #d8e4da;
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: #fafdfb;
+            min-height: 124px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .wave-graph-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .wave-graph-header strong {
+            color: var(--text-main);
+        }
+
+        .wave-legend-4 {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-left: 1px solid #e2ece3;
+            padding-left: 14px;
+        }
+
+        .wave-legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #f9fcfa;
+            border: 1px solid #e5efe7;
+            font-size: 0.76rem;
+            opacity: 0.78;
+            transition: all 0.2s ease;
+        }
+
+        .wave-legend-row.is-active {
+            opacity: 1;
+            transform: translateX(2px);
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .wave-legend-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .wave-legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .wave-legend-badge {
+            font-size: 0.65rem;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-weight: 700;
+            display: none;
+        }
+
+        .wave-legend-row.is-active .wave-legend-badge {
+            display: inline-block;
+        }
+
+        .wave-legend-meta {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            text-align: right;
+        }
 
         /* --- CALENDAR SECTION --- */
         .calendar-header-nav {
@@ -511,12 +639,17 @@
             transform: translateY(-2px);
         }
 
-        .cal-date.empty { background: transparent; cursor: default; }
+        .cal-date.empty {
+            background: transparent;
+            cursor: default;
+        }
 
-        /* Color classes for Calendar risk levels */
-        .risk-aman { background-color: #18ba3e70; border-color: #c6dbcb; } .risk-aman .risk-dot { background-color: #28a745; }
-        .risk-bahaya { background-color: #b21a2784; border-color: #a88084; } .risk-bahaya .risk-dot { background-color: #dc3545; }
-        .risk-unavailable { background:#f3f4f6; border-color:#d1d5db; color:#6b7280; } .risk-unavailable .risk-dot { background:#9ca3af; }
+        .risk-aman { background-color: #18ba3e70; border-color: #c6dbcb; }
+        .risk-aman .risk-dot { background-color: #28a745; }
+        .risk-bahaya { background-color: #b21a2784; border-color: #a88084; }
+        .risk-bahaya .risk-dot { background-color: #dc3545; }
+        .risk-unavailable { background: #f3f4f6; border-color: #d1d5db; color: #6b7280; }
+        .risk-unavailable .risk-dot { background: #9ca3af; }
 
         .risk-dot {
             width: 4px;
@@ -526,51 +659,7 @@
             background: currentColor;
         }
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            font-size: 0.75rem;
-            color: var(--text-sub);
-            border-top: 1px solid var(--border-color);
-            margin-top: 40px;
-        }
-
-        /* --- RESPONSIVE MEDIA QUERIES (MOBILE LAYOUT) --- */
-        @media (max-width: 900px) {
-            .middle-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 1000px) {
-            .metrics-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding-top: 60px;
-            }
-            header {
-                padding: 0 16px;
-            }
-            .location-tag {
-                display: none; /* Sembunyikan lokasi teks panjang di HP agar rapi */
-            }
-            .metrics-grid {
-                grid-template-columns: 1fr;
-            }
-            .tidal-stats {
-                grid-template-columns: 1fr 1fr 1fr;
-            }
-            .cal-date {
-                font-size: 0.75rem;
-            }
-        }
-
-
-        /* --- FOOTER: mengikuti desain index.html --- */
+        /* --- FOOTER --- */
         .site-footer {
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -580,6 +669,7 @@
             background-color: #ffffff;
             color: #6b7280;
             font-size: 13px;
+            margin-top: 40px;
         }
 
         .footer-logos {
@@ -599,22 +689,64 @@
             text-align: center;
         }
 
+        @media (max-width: 1000px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .wave-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+            .wave-legend-4 {
+                grid-column: span 2;
+                border-left: none;
+                border-top: 1px solid #e2ece3;
+                padding-left: 0;
+                padding-top: 12px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .middle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .site-footer {
                 grid-template-columns: 1fr;
                 gap: 12px;
                 padding: 16px;
             }
-
             .footer-logos {
                 justify-self: center;
             }
-
             .footer-spacer {
                 display: none;
             }
         }
 
+        @media (max-width: 600px) {
+            body {
+                padding-top: 60px;
+            }
+            header {
+                padding: 0 16px;
+            }
+            .location-tag {
+                display: none;
+            }
+            .metrics-grid,
+            .tide-extremes,
+            .wave-panel {
+                grid-template-columns: 1fr;
+            }
+            .wave-legend-4 {
+                grid-column: auto;
+            }
+            .cal-date {
+                font-size: 0.75rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -649,7 +781,7 @@
             <p>Sistem Peringatan Dini · Kecamatan Sayung, Kabupaten Demak</p>
             <div class="update-bar">
                 <i data-lucide="clock" size="14"></i>
-                <span> Diperbarui: <span id="updatedAt">--</span></span>
+                <span>Diperbarui: <span id="updatedAt">--</span></span>
                 <button class="btn-icon" id="refreshButton" style="padding: 4px 8px; font-size: 0.75rem;">
                     <i data-lucide="refresh-cw" size="12"></i>
                 </button>
@@ -660,188 +792,251 @@
             </div>
         </div>
 
-  <!-- ===== Metric cards ===== -->
-  <section class="metrics-grid">
-
-  <!--1. KECEPATAN ANGIN========================== -->
-  <article class="metric-card">
-
-    <div class="metric-top">
-      <span class="metric-icon perhatian">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 8h11a3 3 0 1 0-3-3"/>
-          <path d="M3 16h15a3 3 0 1 1-3 3"/>
-        </svg>
-      </span>
-
-    </div>
-
-    <p class="metric-label">Kecepatan Angin</p>
-    <p class="metric-sublabel">Wind Speed</p>
-</article>
-
-
-  <!-- =========================
-       2. KELEMBAPAN
-  ========================== -->
-  <article class="metric-card">
-
-    <div class="metric-top">
-      <span class="metric-icon info">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/>
-        </svg>
-      </span>
-
-    </div>
-
-    <p class="metric-label">Kelembapan</p>
-    <p class="metric-sublabel">Humidity</p>
-</article>
-
-
-  <!-- =========================
-       3. SUHU UDARA
-  ========================== -->
-  <article class="metric-card">
-
-    <div class="metric-top">
-      <span class="metric-icon waspada">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 3v10a4 4 0 1 0 2 0V3z"/>
-        </svg>
-      </span>
-
-    </div>
-
-    <p class="metric-label">Suhu Udara</p>
-    <p class="metric-sublabel">Temperature</p>
-</article>
-
-
-  <!-- =========================
-       4. CURAH HUJAN
-  ========================== -->
-  <article class="metric-card">
-
-    <div class="metric-top">
-      <span class="metric-icon perhatian">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M17 16a4 4 0 1 0-7.8-1.5A4.5 4.5 0 0 0 10 23"/>
-          <path d="M8 20v2M12 21v2M16 20v2"/>
-        </svg>
-      </span>
-
-    </div>
-
-    <p class="metric-label">Curah Hujan (1 Jam)</p>
-    <p class="metric-sublabel">Rainfall 1-Hour</p>
-</article>
-
-</section>
-
-<!-- Middle Section: Tidal Graph & Wind Direction -->
-<div class="middle-grid">
-
-    <!-- Tidal Chart Card -->
-    <div class="section-card">
-
-        <div class="section-header">
-            <div class="section-title">
-                <i data-lucide="waves" class="brand-icon"></i>
-
-                <div>
-                    <div>Prediksi Pasang Surut</div>
-                    <div style="font-size: 0.75rem; color: var(--text-sub); font-weight: normal;">
-                        Tidal Chart · Sayung, Demak
-                    </div>
+        <!-- ===== 1. METRIC CARDS (PALET HIJAU) ===== -->
+        <section class="metrics-grid">
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-icon perhatian">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 8h11a3 3 0 1 0-3-3"/>
+                            <path d="M3 16h15a3 3 0 1 1-3 3"/>
+                        </svg>
+                    </span>
+                    <span class="status-badge">Angin</span>
                 </div>
-            </div>
+                <p class="metric-label">Kecepatan Angin</p>
+                <p class="metric-sublabel">Wind Speed</p>
+                <div class="metric-value"><span id="windSpeed">--</span><span class="metric-unit">km/j</span></div>
+                <div class="metric-trend" id="windTrend">Menunggu data...</div>
+                <p class="metric-desc">Pantauan kecepatan angin permukaan pesisir Sayung</p>
+            </article>
 
-            <div class="toggle-group">
-                <button class="toggle-btn active" id="btnHariIni">
-                    Hari Ini
-                </button>
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-icon info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/>
+                        </svg>
+                    </span>
+                    <span class="status-badge">Kelembapan</span>
+                </div>
+                <p class="metric-label">Kelembapan</p>
+                <p class="metric-sublabel">Humidity</p>
+                <div class="metric-value"><span id="humidity">--</span><span class="metric-unit">%</span></div>
+                <div class="metric-trend" id="humidityTrend">Menunggu data...</div>
+                <p class="metric-desc">Kelembapan udara relatif di sekitar stasiun</p>
+            </article>
 
-                <button class="toggle-btn" id="btn7Hari">
-                    7 Hari
-                </button>
-            </div>
-        </div>
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-icon waspada">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3v10a4 4 0 1 0 2 0V3z"/>
+                        </svg>
+                    </span>
+                    <span class="status-badge">Suhu</span>
+                </div>
+                <p class="metric-label">Suhu Udara / Laut</p>
+                <p class="metric-sublabel">Temperature</p>
+                <div class="metric-value"><span id="seaTemperature">--</span><span class="metric-unit">°C</span></div>
+                <div class="metric-trend" id="seaTemperatureTrend">Menunggu data...</div>
+                <p class="metric-desc">Temperatur terukur di lokasi pemantauan</p>
+            </article>
 
-        <!-- Grafik pasut dirender dari endpoint backend /tide?results=800 -->
-        <div class="chart-wrap" id="tideChartWrap" style="min-height:260px; border:1px solid #d8e4da; border-radius:8px; padding:8px; overflow:hidden;">
-            <div id="tideChart" role="img" aria-label="Grafik riwayat pasang surut" style="min-height:240px; display:flex; align-items:center; justify-content:center; color:var(--text-sub);">Memuat data pasang surut dari backend...</div>
-        </div>
+            <article class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-icon perhatian">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 16a4 4 0 1 0-7.8-1.5A4.5 4.5 0 0 0 10 23"/>
+                            <path d="M8 20v2M12 21v2M16 20v2"/>
+                        </svg>
+                    </span>
+                    <span class="status-badge">Curah Hujan</span>
+                </div>
+                <p class="metric-label">Curah Hujan (1 Jam)</p>
+                <p class="metric-sublabel">Rainfall 1-Hour</p>
+                <div class="metric-value"><span id="rain">--</span><span class="metric-unit">mm</span></div>
+                <div class="metric-trend" id="rainTrend">Menunggu data...</div>
+                <p class="metric-desc">Akumulasi curah hujan dalam 1 jam terakhir</p>
+            </article>
+        </section>
 
-        <div style="font-size: 0.7rem; color: var(--text-sub); margin-top: 12px; display:flex; align-items:center; gap:6px;">
-            <i data-lucide="info" size="12"></i>
+        <!-- ===== 2. MIDDLE SECTION: GRAFIK PASUT & ARAH ANGIN ===== -->
+        <div class="middle-grid">
+            <!-- Tidal Chart Card -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i data-lucide="waves" class="brand-icon"></i>
+                        <div>
+                            <div>Prediksi Pasang Surut</div>
+                            <div style="font-size: 0.75rem; color: var(--text-sub); font-weight: normal;">
+                                Tidal Chart · Sayung, Demak
+                            </div>
+                        </div>
+                    </div>
 
-            <span>
-                Sumber: Stasiun Pasang Surut Sayung, Demak - ALGOMARINE dan WALHI
-            </span>
-        </div>
-
-    </div>
-
-
-    <!-- Wind Direction Card -->
-    <div class="section-card">
-
-        <div class="section-header">
-            <div class="section-title">
-
-                <i data-lucide="navigation" class="brand-icon"></i>
-
-                <div>
-                    <div>Arah Angin</div>
-
-                    <div style="font-size: 0.75rem; color: var(--text-sub); font-weight: normal;">
-                        Wind Direction · Kompas Arah Angin
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" id="btnHariIni" data-range="today">Hari Ini</button>
+                        <button class="toggle-btn" id="btn7Hari" data-range="7d">7 Hari</button>
                     </div>
                 </div>
 
+                <!-- Titik Tertinggi & Terendah Pasut -->
+                <div class="tide-extremes">
+                    <div class="extreme-box high">
+                        <div>
+                            <div class="extreme-label">Titik Tertinggi (Pasang Puncak)</div>
+                            <div class="extreme-val" id="tideMaxVal">-- cm</div>
+                        </div>
+                        <div class="extreme-time" id="tideMaxTime">--:--</div>
+                    </div>
+                    <div class="extreme-box low">
+                        <div>
+                            <div class="extreme-label">Titik Terendah (Surut Minimum)</div>
+                            <div class="extreme-val" id="tideMinVal">-- cm</div>
+                        </div>
+                        <div class="extreme-time" id="tideMinTime">--:--</div>
+                    </div>
+                </div>
+
+                <!-- Grafik pasut -->
+                <div class="chart-wrap" id="tideChartWrap">
+                    <div id="tideChart" role="img" aria-label="Grafik riwayat pasang surut" style="min-height:245px; display:flex; align-items:center; justify-content:center; color:var(--text-sub);">
+                        Memuat data pasang surut...
+                    </div>
+                </div>
+
+                <div style="font-size: 0.7rem; color: var(--text-sub); margin-top: 12px; display:flex; align-items:center; gap:6px;">
+                    <i data-lucide="info" size="12"></i>
+                    <span>Sumber: Stasiun Pasang Surut Sayung, Demak - ALGOMARINE dan WALHI</span>
+                </div>
+            </div>
+
+            <!-- Wind Direction Card -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i data-lucide="navigation" class="brand-icon"></i>
+                        <div>
+                            <div>Arah Angin</div>
+                            <div style="font-size: 0.75rem; color: var(--text-sub); font-weight: normal;">
+                                Wind Direction · Kompas Arah Angin
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-wrap" id="windChartWrap">
+                    <div id="windChart" role="img" aria-label="Kompas arah angin" style="min-height:245px; display:flex; align-items:center; justify-content:center; color:var(--text-sub);">
+                        Memuat kompas arah angin...
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <span style="align-self:center;">Kecepatan:</span>
+                    <div class="legend-item"><div class="dot" style="background:#00b4d8;"></div>&lt; 20 km/h</div>
+                    <div class="legend-item"><div class="dot" style="background:#10b981;"></div>20–30</div>
+                    <div class="legend-item"><div class="dot" style="background:#f59e0b;"></div>30–38</div>
+                    <div class="legend-item"><div class="dot" style="background:#ef4444;"></div>&gt; 38</div>
+                </div>
             </div>
         </div>
 
-        <!-- Riwayat arah angin dirender dari endpoint backend /weather/history -->
-        <div class="chart-wrap" id="windChartWrap" style="min-height:260px; border:1px solid #d8e4da; border-radius:8px; padding:8px; overflow:hidden;">
-            <div id="windChart" role="img" aria-label="Kompas arah angin" style="min-height:240px; display:flex; align-items:center; justify-content:center; color:var(--text-sub);">Memuat kompas arah angin dari backend...</div>
-        </div>
-
-        <!-- Legend -->
-        <div class="legend">
-
-            <span style="align-self:center;">
-                Kecepatan:
-            </span>
-
-            <div class="legend-item">
-                <div class="dot" style="background:#00b4d8;"></div>
-                &lt; 20 km/h
+        <!-- ===== 3. KONDISI GELOMBANG (ANTARA GRAFIK PASUT & KALENDER) ===== -->
+        <section class="section-card" id="waveConditionSection" aria-label="Kondisi Gelombang">
+            <div class="section-header">
+                <div class="section-title">
+                    <i data-lucide="activity" class="brand-icon"></i>
+                    <div>
+                        <div>Kondisi Gelombang (Saat Ini)</div>
+                        <div style="font-size: 0.75rem; color: var(--text-sub); font-weight: normal;">
+                            Wave Condition · Tinggi Gelombang Signifikan (Hs) &amp; Periode (Ts)
+                        </div>
+                    </div>
+                </div>
+                <span class="wave-status-pill" id="waveStatusBadge">Status: Aman</span>
             </div>
 
-            <div class="legend-item">
-                <div class="dot" style="background:#10b981;"></div>
-                20–30
+            <div class="wave-panel">
+                <!-- Lingkaran Hs -->
+                <div class="wave-circle-wrap">
+                    <div class="wave-circle" id="hsCircle">
+                        <span class="wave-circle-code">Hs</span>
+                        <span class="wave-circle-val" id="hsValue">0,85 m</span>
+                    </div>
+                    <span class="wave-circle-caption">Tinggi Gelombang</span>
+                </div>
+
+                <!-- Lingkaran Ts -->
+                <div class="wave-circle-wrap">
+                    <div class="wave-circle" id="tsCircle">
+                        <span class="wave-circle-code">Ts</span>
+                        <span class="wave-circle-val" id="tsValue">6,2 dtk</span>
+                    </div>
+                    <span class="wave-circle-caption">Periode Gelombang</span>
+                </div>
+
+                <!-- Grafik Gelombang -->
+                <div class="wave-graph-box">
+                    <div class="wave-graph-header">
+                        <span><strong>Profil Gelombang</strong> · Fluktuasi Hs</span>
+                        <span id="waveSeaStateText">Tenang (0,0 – 1,25 m)</span>
+                    </div>
+                    <svg id="waveProfileSvg" viewBox="0 0 320 76" width="100%" height="76" role="img" aria-label="Grafik tinggi gelombang">
+                        <defs>
+                            <linearGradient id="waveFillGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32" />
+                                <stop offset="100%" stop-color="#22c55e" stop-opacity="0.02" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="0" y1="20" x2="320" y2="20" stroke="#e5ede6" stroke-dasharray="3 3" />
+                        <line x1="0" y1="54" x2="320" y2="54" stroke="#e5ede6" stroke-dasharray="3 3" />
+                        <path id="waveAreaPath" d="M0,44 C35,22 65,62 105,36 C145,12 180,58 220,30 C255,10 290,48 320,28 L320,76 L0,76 Z" fill="url(#waveFillGrad)" />
+                        <path id="waveLinePath" d="M0,44 C35,22 65,62 105,36 C145,12 180,58 220,30 C255,10 290,48 320,28" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" />
+                        <circle id="wavePeakDot" cx="162" cy="18" r="4" fill="#15803d" />
+                    </svg>
+                </div>
+
+                <!-- Legenda 4 Kategori (Dengan Highlight Status Aktif) -->
+                <div class="wave-legend-4" aria-label="Legenda 4 Kategori Gelombang dan Angin">
+                    <div class="wave-legend-row is-active" data-wave-cat="Aman">
+                        <div class="wave-legend-left">
+                            <span class="wave-legend-dot" style="background:#16a34a;"></span>
+                            <span>Aman</span>
+                            <span class="wave-legend-badge">AKTIF</span>
+                        </div>
+                        <div class="wave-legend-meta">&lt; 20 km/j · 0,0–1,25 m</div>
+                    </div>
+                    <div class="wave-legend-row" data-wave-cat="Waspada">
+                        <div class="wave-legend-left">
+                            <span class="wave-legend-dot" style="background:#eab308;"></span>
+                            <span>Waspada</span>
+                            <span class="wave-legend-badge">AKTIF</span>
+                        </div>
+                        <div class="wave-legend-meta">20–30 km/j · 1,25–2,5 m</div>
+                    </div>
+                    <div class="wave-legend-row" data-wave-cat="Siaga">
+                        <div class="wave-legend-left">
+                            <span class="wave-legend-dot" style="background:#f97316;"></span>
+                            <span>Siaga</span>
+                            <span class="wave-legend-badge">AKTIF</span>
+                        </div>
+                        <div class="wave-legend-meta">30–38 km/j · 2,5–4,0 m</div>
+                    </div>
+                    <div class="wave-legend-row" data-wave-cat="Bahaya">
+                        <div class="wave-legend-left">
+                            <span class="wave-legend-dot" style="background:#dc2626;"></span>
+                            <span>Bahaya</span>
+                            <span class="wave-legend-badge">AKTIF</span>
+                        </div>
+                        <div class="wave-legend-meta">&gt; 38 km/j · &gt; 4,0 m</div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="legend-item">
-                <div class="dot" style="background:#f59e0b;"></div>
-                30–38
-            </div>
-
-            <div class="legend-item">
-                <div class="dot" style="background:#ef4444;"></div>
-                &gt; 38
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-        <!-- Calendar Section -->
+        <!-- ===== 4. KALENDER BANJIR ROB ===== -->
         <div class="section-card">
             <div class="section-header">
                 <div class="section-title">
@@ -858,13 +1053,11 @@
                 </div>
             </div>
 
-            <!-- Calendar Risk Legend -->
             <div style="display: flex; gap: 16px; font-size: 0.75rem; margin-bottom: 12px; flex-wrap: wrap;">
                 <div class="legend-item"><div class="dot" style="background:#10b981;"></div> Aman</div>
                 <div class="legend-item"><div class="dot" style="background:#b91c1c;"></div> Tidak Aman</div>
             </div>
 
-            <!-- Calendar Days Header -->
             <div class="cal-grid">
                 <div class="cal-day-name">Min</div>
                 <div class="cal-day-name">Sen</div>
@@ -875,10 +1068,7 @@
                 <div class="cal-day-name">Sab</div>
             </div>
 
-            <!-- Calendar Dates Container -->
-            <div class="cal-grid" id="calendarDays">
-                <!-- Rendered dynamically by JS -->
-            </div>
+            <div class="cal-grid" id="calendarDays"></div>
 
             <div style="font-size: 0.7rem; color: var(--text-sub); margin-top: 16px; display:flex; align-items:center; gap:6px;">
                 <i data-lucide="info" size="12"></i>
@@ -890,39 +1080,195 @@
 
     <!-- FOOTER -->
     <footer class="site-footer">
-        <!-- Logo instansi di sebelah kiri -->
         <div class="footer-logos">
             <img src="images.jpg" alt="Logo Instansi 1">
             <img src="LOGO-WALHI-JATENG1.png" alt="Logo WALHI Jawa Tengah">
         </div>
 
-        <!-- Teks footer tepat di tengah -->
         <div class="footer-text">
             © 2026 EWS (Eling lan Waspada) · Data diperbarui setiap 10 menit · Sumber: Stasiun Pasang Surut Sayung, Demak
         </div>
 
-        <!-- Penyeimbang agar teks tetap berada tepat di tengah -->
         <div class="footer-spacer"></div>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Inisialisasi Ikon Lucide
         lucide.createIcons();
 
-        // Notifikasi Button
         document.getElementById('btnNotification').addEventListener('click', () => {
             if (window.showRobAlert) window.showRobAlert();
             else alert('Status peringatan belum tersedia.');
         });
 
-        // Tombol Hari Ini / 7 Hari ditangani oleh frontend/script.js dan mengambil data dari backend.
+        window.renderTideChart = function (rawPoints, mode = 'today', allPoints = rawPoints) {
+            const container = document.getElementById('tideChart');
+            if (!container) return;
 
-        // Kalender dan peringatan dimuat dari API backend /tide/forecast.
-        // Tidak ada lagi array status kalender statis di frontend.
 
-        // Re-render lucide icons untuk ikon yang ditambahkan dinamis via JS
-        lucide.createIcons();
+        const points = Array.isArray(rawPoints) ? rawPoints : [];
+
+        if (!points.length) {
+            container.textContent =
+                "Data prediksi pasang surut belum tersedia.";
+
+            document.getElementById('tideMaxVal').textContent = '-- cm';
+            document.getElementById('tideMinVal').textContent = '-- cm';
+            document.getElementById('tideMaxTime').textContent = '--:--';
+            document.getElementById('tideMinTime').textContent = '--:--';
+
+            return;
+        }
+
+            let maxPt = allPoints[0];
+            let minPt = allPoints[0];
+
+            for (const pt of allPoints) {
+                if (Number(pt.value) > Number(maxPt.value)) maxPt = pt;
+                if (Number(pt.value) < Number(minPt.value)) minPt = pt;
+            }
+            
+            document.getElementById('tideMaxVal').textContent = `${Number(maxPt.value).toFixed(1)} cm`;
+            document.getElementById('tideMaxTime').textContent = maxPt.timeText || maxPt.label || '--';
+            document.getElementById('tideMinVal').textContent = `${Number(minPt.value).toFixed(1)} cm`;
+            document.getElementById('tideMinTime').textContent = minPt.timeText || minPt.label || '--';
+
+            const width = 680;
+            const height = 230;
+            const padLeft = 46;
+            const padRight = 22;
+            const padTop = 26;
+            const padBottom = 38;
+            const plotW = width - padLeft - padRight;
+            const plotH = height - padTop - padBottom;
+
+            const vals = points.map(p => Number(p.value));
+            const rawMin = Math.min(...vals);
+            const rawMax = Math.max(...vals);
+            const span = Math.max(10, rawMax - rawMin);
+            const yMin = Math.floor((rawMin - span * 0.12) / 5) * 5;
+            const yMax = Math.ceil((rawMax + span * 0.12) / 5) * 5;
+            const yRange = Math.max(1, yMax - yMin);
+
+            const coords = points.map((pt, i) => {
+                const x = padLeft + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+                const y = padTop + plotH - ((Number(pt.value) - yMin) / yRange) * plotH;
+                return { x, y, value: Number(pt.value), label: pt.label || '' };
+            });
+
+            const polylinePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+            const areaPts = `${padLeft},${padTop + plotH} ${polylinePts} ${coords[coords.length - 1].x.toFixed(1)},${padTop + plotH}`;
+
+            const maxIdx = vals.indexOf(Math.max(...vals));
+            const minIdx = vals.indexOf(Math.min(...vals));
+            const maxCoord = coords[maxIdx];
+            const minCoord = coords[minIdx];
+
+            let yGridSvg = '';
+            for (let g = 0; g <= 4; g++) {
+                const ratio = g / 4;
+                const yPos = padTop + plotH * ratio;
+                const yVal = Math.round(yMax - yRange * ratio);
+                yGridSvg += `
+                    <line x1="${padLeft}" y1="${yPos.toFixed(1)}" x2="${width - padRight}" y2="${yPos.toFixed(1)}" stroke="#e6efe7" stroke-dasharray="3 3" />
+                    <text x="${padLeft - 8}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#68796d">${yVal}</text>
+                `;
+            }
+
+            let xLabelsSvg = '';
+            if (mode === '7d') {
+                coords.forEach(c => {
+                    xLabelsSvg += `
+                        <line x1="${c.x.toFixed(1)}" y1="${padTop + plotH}" x2="${c.x.toFixed(1)}" y2="${padTop + plotH + 4}" stroke="#68796d" />
+                        <text x="${c.x.toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="10" font-weight="600" fill="#1a251e">${c.label}</text>
+                    `;
+                });
+            } else {
+                const step = Math.max(1, Math.floor(coords.length / 8));
+                coords.forEach((c, idx) => {
+                    if (idx % step === 0 || idx === coords.length - 1) {
+                        xLabelsSvg += `
+                            <line x1="${c.x.toFixed(1)}" y1="${padTop + plotH}" x2="${c.x.toFixed(1)}" y2="${padTop + plotH + 4}" stroke="#68796d" />
+                            <text x="${c.x.toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="10" fill="#1a251e">${c.label}</text>
+                        `;
+                    }
+                });
+            }
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" width="100%" height="245" role="img" aria-label="Grafik pasang surut ${mode === '7d' ? '7 hari' : 'hari ini'}">
+                    <defs>
+                        <linearGradient id="tideAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#28a745" stop-opacity="0.28" />
+                            <stop offset="100%" stop-color="#28a745" stop-opacity="0.02" />
+                        </linearGradient>
+                    </defs>
+                    ${yGridSvg}
+                    <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#9db8a1" />
+                    <polygon points="${areaPts}" fill="url(#tideAreaGrad)" />
+                    <polyline fill="none" stroke="#15803d" stroke-width="2.5" points="${polylinePts}" />
+
+                    <circle cx="${maxCoord.x.toFixed(1)}" cy="${maxCoord.y.toFixed(1)}" r="5" fill="#15803d" stroke="#ffffff" stroke-width="1.5" />
+                    <rect x="${Math.min(width - 105, Math.max(padLeft, maxCoord.x - 42)).toFixed(1)}" y="${Math.max(4, maxCoord.y - 24).toFixed(1)}" width="86" height="17" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="0.8" />
+                    <text x="${(Math.min(width - 105, Math.max(padLeft, maxCoord.x - 42)) + 43).toFixed(1)}" y="${(Math.max(4, maxCoord.y - 24) + 12).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">
+                        Max: ${maxCoord.value.toFixed(1)} cm
+                    </text>
+
+                    <circle cx="${minCoord.x.toFixed(1)}" cy="${minCoord.y.toFixed(1)}" r="5" fill="#22c55e" stroke="#ffffff" stroke-width="1.5" />
+                    <rect x="${Math.min(width - 105, Math.max(padLeft, minCoord.x - 42)).toFixed(1)}" y="${Math.min(padTop + plotH - 18, minCoord.y + 8).toFixed(1)}" width="86" height="17" rx="4" fill="#f0fdf4" stroke="#22c55e" stroke-width="0.8" />
+                    <text x="${(Math.min(width - 105, Math.max(padLeft, minCoord.x - 42)) + 43).toFixed(1)}" y="${(Math.min(padTop + plotH - 18, minCoord.y + 8) + 12).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">
+                        Min: ${minCoord.value.toFixed(1)} cm
+                    </text>
+
+                    ${xLabelsSvg}
+                </svg>
+            `;
+        };
+
+        window.updateWaveCondition = function ({ hs = 0.85, ts = 6.2, windKmh = null } = {}) {
+            const hsNum = Number(hs);
+            document.getElementById('hsValue').textContent = `${hsNum.toFixed(2).replace('.', ',')} m`;
+            document.getElementById('tsValue').textContent = `${Number(ts).toFixed(1).replace('.', ',')} dtk`;
+
+            const themes = {
+                Aman: { desc: 'Tenang (0,0 – 1,25 m)', color: '#16a34a', bg: '#dcfce7', text: '#14532d', border: '#16a34a' },
+                Waspada: { desc: 'Rendah (1,25 – 2,5 m)', color: '#ca8a04', bg: '#fef9c3', text: '#713f12', border: '#eab308' },
+                Siaga: { desc: 'Sedang (2,5 – 4,0 m)', color: '#ea580c', bg: '#ffedd5', text: '#7c2d12', border: '#f97316' },
+                Bahaya: { desc: 'Tinggi (> 4,0 m)', color: '#dc2626', bg: '#fee2e2', text: '#7f1d1d', border: '#dc2626' }
+            };
+
+            let category = 'Aman';
+            if (hsNum > 4.0 || (windKmh !== null && windKmh > 38)) category = 'Bahaya';
+            else if (hsNum > 2.5 || (windKmh !== null && windKmh > 30)) category = 'Siaga';
+            else if (hsNum > 1.25 || (windKmh !== null && windKmh >= 20)) category = 'Waspada';
+
+            const t = themes[category];
+            const badge = document.getElementById('waveStatusBadge');
+            badge.textContent = `Status: ${category}`;
+            badge.style.background = t.bg;
+            badge.style.color = t.text;
+            badge.style.borderColor = t.border;
+
+            document.getElementById('waveSeaStateText').textContent = t.desc;
+            document.getElementById('waveLinePath').setAttribute('stroke', t.color);
+            document.getElementById('wavePeakDot').setAttribute('fill', t.color);
+
+            document.querySelectorAll('.wave-legend-row').forEach((row) => {
+                const isMatch = row.dataset.waveCat === category;
+                row.classList.toggle('is-active', isMatch);
+                row.style.background = isMatch ? t.bg : '#f9fcfa';
+                row.style.borderColor = isMatch ? t.border : '#e5efe7';
+                row.style.color = isMatch ? t.text : '';
+
+                const pill = row.querySelector('.wave-legend-badge');
+                if (pill) {
+                    pill.style.background = t.color;
+                    pill.style.color = '#ffffff';
+                }
+            });
+        };
+
+        window.renderTideChart(null, 'today');
+        window.updateWaveCondition({ hs: 0.85, ts: 6.2 });
     </script>
     <script src="script.js"></script>
 </body>

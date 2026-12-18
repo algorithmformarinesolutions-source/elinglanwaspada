@@ -14,17 +14,58 @@ Direct-run design
 """
 from __future__ import annotations
 
+
 import os
+from pathlib import Path
 
 import pandas as pd
+
+# Membaca backend.env untuk pengujian lokal.
+# GitHub Actions menggunakan environment secrets.
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
+if load_dotenv is not None:
+    load_dotenv(
+        Path(__file__).resolve().parent.parent / "backend.env",
+        override=False
+    )
+
+
+def _required_env(*names: str) -> str:
+    for name in names:
+        value = os.environ.get(name, "").strip()
+        if value:
+            return value
+
+    raise RuntimeError(
+        "Missing configuration: " + " or ".join(names)
+    )
+
 
 # ============================================================
 # THINGSPEAK / STATION
 # ============================================================
-THINGSPEAK_CHANNEL_ID = int(os.environ["THINGSPEAK_CHANNEL_ID"])
-THINGSPEAK_READ_API_KEY = os.environ["THINGSPEAK_READ_API_KEY"]
-THINGSPEAK_WRITE_API_KEY = os.environ.get("THINGSPEAK_WRITE_API_KEY", "")
+
+THINGSPEAK_CHANNEL_ID = int(_required_env(
+    "THINGSPEAK_CHANNEL_ID",
+    "THINGSPEAK_TIDE_CHANNEL_ID"
+))
+
+THINGSPEAK_READ_API_KEY = _required_env(
+    "THINGSPEAK_READ_API_KEY",
+    "THINGSPEAK_TIDE_READ_API_KEY"
+)
+
+THINGSPEAK_WRITE_API_KEY = os.environ.get(
+    "THINGSPEAK_WRITE_API_KEY", ""
+)
+
 THINGSPEAK_BASE_URL = "https://api.thingspeak.com"
+
 
 FIELD_MAP = {1: "tide_swl"}
 
