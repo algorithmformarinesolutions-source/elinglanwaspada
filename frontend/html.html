@@ -747,6 +747,103 @@
                 font-size: 0.75rem;
             }
         }
+
+/* Responsive layout improvement */
+
+@media (max-width: 1000px) {
+    .wave-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wave-graph-box,
+    .wave-legend-4 {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        height: 60px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .brand {
+        flex: 1;
+        min-width: 0;
+        font-size: 0.82rem;
+        line-height: 1.2;
+        gap: 7px;
+    }
+
+    .brand-icon {
+        flex-shrink: 0;
+        width: 20px;
+    }
+
+    .header-controls {
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .section-card {
+        padding: 14px;
+    }
+
+    .section-title {
+        font-size: 0.95rem;
+    }
+
+    .wave-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .wave-circle {
+        width: 65px;
+        height: 65px;
+    }
+
+    .wave-circle-caption {
+        text-align: center;
+        font-size: 0.65rem;
+    }
+
+    .wave-graph-box,
+    .wave-legend-4 {
+        grid-column: 1 / -1;
+    }
+
+    .wave-graph-header {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .wave-legend-row {
+        font-size: 0.7rem;
+        padding: 8px;
+    }
+
+    .wave-legend-meta {
+        font-size: 0.65rem;
+    }
+
+    .cal-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .cal-date {
+        min-width: 0;
+        font-size: 0.8rem;
+    }
+}
     </style>
 </head>
 <body>
