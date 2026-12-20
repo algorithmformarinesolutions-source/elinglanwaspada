@@ -193,20 +193,27 @@ async function loadWeather() {
             setClassIfExists("rainTrend", "metric-trend trend-stabil");
         }
 
-        const hsVal = Number.isFinite(Number(data.hs ?? data.waveHeight))
-            ? Number(data.hs ?? data.waveHeight)
-            : estimateWaveHeightFromWind(windSpeed);
+        // Estimasi gelombang dihitung backend dengan metode SMB/CERC.
+        // Jika endpoint gelombang gagal, jangan mengganti hasilnya dengan rumus perkiraan frontend.
+        try {
+            const waveResponse = await fetch(`${API_BASE}/wave`, { cache: "no-store" });
+            if (!waveResponse.ok) throw new Error(`HTTP ${waveResponse.status}`);
+            const waveData = await waveResponse.json();
 
-        const tsVal = Number.isFinite(Number(data.ts ?? data.wavePeriod))
-            ? Number(data.ts ?? data.wavePeriod)
-            : Number((4.5 + hsVal * 1.4).toFixed(1));
-
-        if (typeof window.updateWaveCondition === "function") {
-            window.updateWaveCondition({
-                hs: hsVal,
-                ts: tsVal,
-                windKmh: windSpeed
-            });
+            if (typeof window.updateWaveCondition === "function") {
+                window.updateWaveCondition({
+                    hs: Number(waveData.hs),
+                    ts: Number(waveData.ts),
+                    windKmh: Number(waveData.windSpeedKmh),
+                    status: waveData.status,
+                    time: waveData.time,
+                    condition: waveData.condition
+                });
+            }
+        } catch (waveError) {
+            console.error("Gagal mengambil estimasi gelombang SMB/CERC:", waveError);
+            setTextIfExists("waveSeaStateText", "Data estimasi gelombang tidak tersedia");
+            setTextIfExists("waveStatusBadge", "Status: Tidak tersedia");
         }
 
     } catch (error) {

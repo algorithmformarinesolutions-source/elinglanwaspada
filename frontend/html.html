@@ -1321,7 +1321,7 @@
             `;
         };
 
-        window.updateWaveCondition = function ({ hs = 0.85, ts = 6.2, windKmh = null } = {}) {
+        window.updateWaveCondition = function ({ hs = 0.85, ts = 6.2, windKmh = null, status = null, time = null, condition = null } = {}) {
             const hsNum = Number(hs);
             document.getElementById('hsValue').textContent = `${hsNum.toFixed(2).replace('.', ',')} m`;
             document.getElementById('tsValue').textContent = `${Number(ts).toFixed(1).replace('.', ',')} dtk`;
@@ -1334,7 +1334,10 @@
             };
 
             let category = 'Aman';
-            if (hsNum > 4.0 || (windKmh !== null && windKmh > 38)) category = 'Bahaya';
+            if (status === 'BAHAYA') category = 'Bahaya';
+            else if (status === 'WASPADA') category = 'Waspada';
+            else if (status === 'AMAN') category = 'Aman';
+            else if (hsNum > 4.0 || (windKmh !== null && windKmh > 38)) category = 'Bahaya';
             else if (hsNum > 2.5 || (windKmh !== null && windKmh > 30)) category = 'Siaga';
             else if (hsNum > 1.25 || (windKmh !== null && windKmh >= 20)) category = 'Waspada';
 
