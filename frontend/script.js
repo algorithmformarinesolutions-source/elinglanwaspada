@@ -29,6 +29,24 @@ function setClassIfExists(id, className) {
     if (el) el.className = className;
 }
 
+function updateWeatherTimestamp(value) {
+    const timestamp = value ? new Date(value) : null;
+    if (!timestamp || Number.isNaN(timestamp.getTime())) return;
+
+    setTextIfExists(
+        "updatedAt",
+        timestamp.toLocaleString("id-ID", {
+            timeZone: "Asia/Jakarta",
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        }) + " WIB"
+    );
+}
+
 function updateConnectionStatus() {
     const connectionStatus = document.getElementById("connectionStatus");
     if (!connectionStatus) return;
@@ -137,6 +155,8 @@ async function loadWeather() {
 
         weatherConnected = true;
         updateConnectionStatus();
+        // Timestamp global selalu mengikuti feed Weather ThingSpeak terbaru.
+        updateWeatherTimestamp(data.time);
 
         const windSpeed = Number(data.windSpeed) || 0;
         const windDirection = Number(data.windDirection) || 0;
@@ -228,10 +248,13 @@ async function loadWave() {
         }
 
         if (typeof window.updateWaveCondition === "function") {
+            const windKmh = data.windSpeedKmh;
             window.updateWaveCondition({
                 hs,
                 ts,
-                windKmh: Number(data.windSpeedKmh),
+                windKmh: windKmh === null || windKmh === undefined || windKmh === ""
+                    ? null
+                    : Number(windKmh),
                 series: Array.isArray(data.series) ? data.series : []
             });
         }
@@ -246,6 +269,22 @@ async function loadWave() {
         setTextIfExists("tsValue", "—");
         setTextIfExists("waveStatusBadge", "Status: Tidak tersedia");
         setTextIfExists("waveSeaStateText", "Data ThingSpeak tidak tersedia");
+        const statusBadge = document.getElementById("waveStatusBadge");
+        const seaState = document.getElementById("waveSeaStateText");
+        if (statusBadge) {
+            statusBadge.style.background = "#f3f4f6";
+            statusBadge.style.color = "#4b5563";
+            statusBadge.style.borderColor = "#d1d5db";
+        }
+        if (seaState) {
+            seaState.style.background = "#f3f4f6";
+            seaState.style.color = "#4b5563";
+            seaState.style.borderColor = "#d1d5db";
+        }
+        setTextIfExists("waveChartFrom", "—");
+        setTextIfExists("waveChartTo", "—");
+        document.querySelectorAll(".wave-legend-row").forEach(row => row.classList.remove("is-active"));
+        document.querySelectorAll(".wave-legend-badge").forEach(pill => { pill.textContent = ""; });
         const line = document.getElementById("waveLinePath");
         const area = document.getElementById("waveAreaPath");
         const dot = document.getElementById("wavePeakDot");
@@ -269,22 +308,6 @@ async function loadClimate() {
 
         climateConnected = true;
         updateConnectionStatus();
-
-        const updatedTime = new Date(data.time);
-
-        if (!Number.isNaN(updatedTime.getTime())) {
-            setTextIfExists(
-                "updatedAt",
-                updatedTime.toLocaleString("id-ID", {
-                    timeZone: "Asia/Jakarta",
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit"
-                }) + " WIB"
-            );
-        }
 
         const humidity = Number(data.humidity) || 0;
 

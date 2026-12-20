@@ -444,148 +444,202 @@
             flex-shrink: 0;
         }
 
-        /* --- WAVE CONDITION SECTION (HS & TS KECIL + STATUS HIGHLIGHT) --- */
+        /* --- WAVE CONDITION SECTION --- */
         .wave-panel {
             display: grid;
-            grid-template-columns: auto auto 1.4fr 1.35fr;
-            align-items: center;
-            gap: 16px;
+            grid-template-columns: 92px 92px minmax(260px, 1.65fr) minmax(230px, 1.2fr);
+            align-items: stretch;
+            gap: 14px;
+            width: 100%;
+            min-width: 0;
+            padding: 16px;
             background: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
+            border-radius: 14px;
         }
 
         .wave-circle-wrap {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .wave-circle {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: linear-gradient(160deg, #effaf2 0%, #d3f0dc 100%);
-            border: 2px solid #16a34a;
-            display: flex;
+            min-width: 0;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
+            gap: 10px;
+            padding: 12px 6px;
+            background: #f8fcf9;
+            border: 1px solid #e2eee4;
+            border-radius: 12px;
+        }
+
+        .wave-circle {
+            display: flex;
+            width: 82px;
+            height: 82px;
+            flex: 0 0 auto;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #16a34a;
+            border-radius: 50%;
+            background: linear-gradient(160deg, #effaf2 0%, #d3f0dc 100%);
             box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
+            text-align: center;
         }
 
         .wave-circle-code {
-            font-size: 0.68rem;
-            font-weight: 700;
             color: #15803d;
+            font-size: 0.7rem;
+            font-weight: 800;
             letter-spacing: 0.4px;
         }
 
         .wave-circle-val {
-            font-size: 0.96rem;
-            font-weight: 800;
+            margin-top: 2px;
             color: var(--text-main);
-            line-height: 1.15;
-            margin-top: 1px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            line-height: 1.1;
+            white-space: nowrap;
         }
 
         .wave-circle-caption {
-            font-size: 0.68rem;
             color: var(--text-sub);
-            font-weight: 500;
+            font-size: 0.7rem;
+            font-weight: 600;
+            line-height: 1.35;
+            text-align: center;
         }
 
         .wave-status-pill {
-            font-size: 0.8rem;
-            padding: 5px 12px;
-            border-radius: 999px;
-            font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            border: 1.5px solid #16a34a;
-            background: #dcfce7;
-            color: #14532d;
-            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.14);
+            padding: 5px 12px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #4b5563;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.12);
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .wave-graph-box {
-            border: 1px solid #d8e4da;
-            border-radius: 10px;
-            padding: 10px 12px;
-            background: #fafdfb;
-            min-height: 124px;
             display: flex;
+            min-width: 0;
+            min-height: 180px;
             flex-direction: column;
             justify-content: space-between;
+            gap: 8px;
+            padding: 13px 14px 10px;
+            border: 1px solid #d8e4da;
+            border-radius: 12px;
+            background: #fbfefb;
         }
 
         .wave-graph-header {
             display: flex;
-            justify-content: space-between;
+            min-width: 0;
+            flex-wrap: wrap;
             align-items: center;
-            font-size: 0.76rem;
+            justify-content: space-between;
+            gap: 7px 12px;
             color: var(--text-sub);
-            margin-bottom: 6px;
+            font-size: 0.78rem;
         }
 
         .wave-graph-header strong {
             color: var(--text-main);
         }
 
+        .wave-state-text {
+            display: inline-flex;
+            max-width: 100%;
+            align-items: center;
+            padding: 3px 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #4b5563;
+            font-size: 0.7rem;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        #waveProfileSvg {
+            display: block;
+            width: 100%;
+            height: 112px;
+            min-width: 0;
+            overflow: visible;
+        }
+
+        .wave-chart-foot {
+            display: flex;
+            min-width: 0;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px 10px;
+            color: #7b8b7e;
+            font-size: 0.65rem;
+        }
+
         .wave-legend-4 {
             display: flex;
+            min-width: 0;
             flex-direction: column;
-            gap: 6px;
-            border-left: 1px solid #e2ece3;
+            justify-content: center;
+            gap: 7px;
             padding-left: 14px;
+            border-left: 1px solid #e2ece3;
         }
 
         .wave-legend-row {
             display: flex;
+            min-width: 0;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 6px 10px;
-            border-radius: 8px;
-            background: #f9fcfa;
+            padding: 8px 10px;
             border: 1px solid #e5efe7;
+            border-radius: 9px;
+            background: #f9fcfa;
             font-size: 0.76rem;
-            opacity: 0.78;
-            transition: all 0.2s ease;
+            opacity: 0.8;
+            transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
         }
 
         .wave-legend-row.is-active {
             opacity: 1;
-            transform: translateX(2px);
             font-weight: 700;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
 
         .wave-legend-left {
             display: flex;
+            min-width: 0;
             align-items: center;
             gap: 8px;
-            font-weight: 600;
             color: var(--text-main);
+            font-weight: 600;
         }
 
         .wave-legend-dot {
-            width: 11px;
-            height: 11px;
+            width: 10px;
+            height: 10px;
+            flex: 0 0 auto;
             border-radius: 50%;
-            flex-shrink: 0;
         }
 
         .wave-legend-badge {
-            font-size: 0.65rem;
+            display: none;
             padding: 2px 7px;
             border-radius: 999px;
-            font-weight: 700;
-            display: none;
+            font-size: 0.62rem;
+            font-weight: 800;
+            white-space: nowrap;
         }
 
         .wave-legend-row.is-active .wave-legend-badge {
@@ -593,9 +647,10 @@
         }
 
         .wave-legend-meta {
-            font-size: 0.72rem;
             color: var(--text-sub);
+            font-size: 0.68rem;
             text-align: right;
+            white-space: nowrap;
         }
 
         /* --- CALENDAR SECTION --- */
@@ -694,14 +749,17 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
             .wave-panel {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .wave-graph-box,
+            .wave-legend-4 {
+                grid-column: 1 / -1;
             }
             .wave-legend-4 {
-                grid-column: span 2;
-                border-left: none;
                 border-top: 1px solid #e2ece3;
-                padding-left: 0;
+                border-left: 0;
                 padding-top: 12px;
+                padding-left: 0;
             }
         }
 
@@ -736,31 +794,15 @@
                 display: none;
             }
             .metrics-grid,
-            .tide-extremes,
-            .wave-panel {
+            .tide-extremes {
                 grid-template-columns: 1fr;
-            }
-            .wave-legend-4 {
-                grid-column: auto;
             }
             .cal-date {
                 font-size: 0.75rem;
             }
         }
 
-/* Responsive layout improvement */
-
-@media (max-width: 1000px) {
-    .wave-panel {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .wave-graph-box,
-    .wave-legend-4 {
-        grid-column: 1 / -1;
-        min-width: 0;
-    }
-}
+/* Mobile layout refinements */
 
 @media (max-width: 600px) {
     header {
@@ -801,13 +843,18 @@
 
     .wave-panel {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 12px;
-        gap: 12px;
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .wave-circle-wrap {
+        min-height: 124px;
+        padding: 10px 5px;
     }
 
     .wave-circle {
-        width: 65px;
-        height: 65px;
+        width: 72px;
+        height: 72px;
     }
 
     .wave-circle-caption {
@@ -820,9 +867,13 @@
         grid-column: 1 / -1;
     }
 
-    .wave-graph-header {
-        flex-wrap: wrap;
-        gap: 4px;
+    .wave-graph-box {
+        min-height: 166px;
+        padding: 11px;
+    }
+
+    #waveProfileSvg {
+        height: 104px;
     }
 
     .wave-legend-row {
@@ -831,7 +882,7 @@
     }
 
     .wave-legend-meta {
-        font-size: 0.65rem;
+        font-size: 0.64rem;
     }
 
     .cal-grid {
@@ -1077,27 +1128,33 @@
                 <!-- Grafik Gelombang -->
                 <div class="wave-graph-box">
                     <div class="wave-graph-header">
-                        <span><strong>Profil Gelombang</strong> &#183; Fluktuasi Hs</span>
-                        <span id="waveSeaStateText">Mengambil data ThingSpeak...</span>
+                        <span><strong>Profil Gelombang</strong> &#183; Riwayat estimasi Hs</span>
+                        <span class="wave-state-text" id="waveSeaStateText">Mengambil data ThingSpeak...</span>
                     </div>
-                    <svg id="waveProfileSvg" viewBox="0 0 320 76" width="100%" height="76" role="img" aria-label="Grafik tinggi gelombang">
+                    <svg id="waveProfileSvg" viewBox="0 0 640 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafik riwayat estimasi tinggi gelombang signifikan">
                         <defs>
                             <linearGradient id="waveFillGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#22c55e" stop-opacity="0.32" />
-                                <stop offset="100%" stop-color="#22c55e" stop-opacity="0.02" />
+                                <stop offset="0%" stop-color="#16a34a" stop-opacity="0.28" />
+                                <stop offset="100%" stop-color="#16a34a" stop-opacity="0.02" />
                             </linearGradient>
                         </defs>
-                        <line x1="0" y1="20" x2="320" y2="20" stroke="#e5ede6" stroke-dasharray="3 3" />
-                        <line x1="0" y1="54" x2="320" y2="54" stroke="#e5ede6" stroke-dasharray="3 3" />
-                        <path id="waveAreaPath" d="M0,44 C35,22 65,62 105,36 C145,12 180,58 220,30 C255,10 290,48 320,28 L320,76 L0,76 Z" fill="url(#waveFillGrad)" />
-                        <path id="waveLinePath" d="M0,44 C35,22 65,62 105,36 C145,12 180,58 220,30 C255,10 290,48 320,28" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" />
-                        <circle id="wavePeakDot" cx="162" cy="18" r="4" fill="#15803d" />
+                        <line x1="14" y1="25" x2="626" y2="25" stroke="#e5ede6" stroke-dasharray="4 5" />
+                        <line x1="14" y1="68" x2="626" y2="68" stroke="#e5ede6" stroke-dasharray="4 5" />
+                        <line x1="14" y1="112" x2="626" y2="112" stroke="#dce8de" />
+                        <path id="waveAreaPath" d="" fill="url(#waveFillGrad)" />
+                        <path id="waveLinePath" d="" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle id="wavePeakDot" cx="0" cy="0" r="5" fill="#15803d" stroke="#ffffff" stroke-width="2" style="display:none" />
                     </svg>
+                    <div class="wave-chart-foot">
+                        <span id="waveChartFrom">Data terlama</span>
+                        <span>Estimasi SMB/CERC dari data angin</span>
+                        <span id="waveChartTo">Data terbaru</span>
+                    </div>
                 </div>
 
                 <!-- Legenda 4 Kategori (Dengan Highlight Status Aktif) -->
                 <div class="wave-legend-4" aria-label="Legenda 4 Kategori Gelombang dan Angin">
-                    <div class="wave-legend-row is-active" data-wave-cat="Aman">
+                    <div class="wave-legend-row" data-wave-cat="Aman">
                         <div class="wave-legend-left">
                             <span class="wave-legend-dot" style="background:#16a34a;"></span>
                             <span>Aman</span>
@@ -1324,9 +1381,14 @@
         window.updateWaveCondition = function ({ hs = 0, ts = 0, windKmh = null, series = [] } = {}) {
             const hsNum = Number(hs);
             const tsNum = Number(ts);
-            document.getElementById('hsValue').textContent = `${hsNum.toFixed(2).replace('.', ',')} m`;
-            document.getElementById('tsValue').textContent = `${tsNum.toFixed(1).replace('.', ',')} dtk`;
+            const hsValue = document.getElementById('hsValue');
+            const tsValue = document.getElementById('tsValue');
+            if (hsValue) hsValue.textContent = `${hsNum.toFixed(2).replace('.', ',')} m`;
+            if (tsValue) tsValue.textContent = `${tsNum.toFixed(1).replace('.', ',')} dtk`;
 
+            const hasWindValue = windKmh !== null && windKmh !== undefined && windKmh !== '';
+            const windNum = hasWindValue ? Number(windKmh) : null;
+            const hasWind = Number.isFinite(windNum);
             const themes = {
                 Aman: { desc: 'Tenang (0,0 – 1,25 m)', color: '#16a34a', bg: '#dcfce7', text: '#14532d', border: '#16a34a' },
                 Waspada: { desc: 'Rendah (1,25 – 2,5 m)', color: '#ca8a04', bg: '#fef9c3', text: '#713f12', border: '#eab308' },
@@ -1335,33 +1397,62 @@
             };
 
             let category = 'Aman';
-            if (hsNum > 4.0 || (Number.isFinite(windKmh) && windKmh > 38)) category = 'Bahaya';
-            else if (hsNum > 2.5 || (Number.isFinite(windKmh) && windKmh > 30)) category = 'Siaga';
-            else if (hsNum > 1.25 || (Number.isFinite(windKmh) && windKmh >= 20)) category = 'Waspada';
+            if (hsNum > 4.0 || (hasWind && windNum > 38)) category = 'Bahaya';
+            else if (hsNum > 2.5 || (hasWind && windNum > 30)) category = 'Siaga';
+            else if (hsNum > 1.25 || (hasWind && windNum >= 20)) category = 'Waspada';
 
             const theme = themes[category];
             const badge = document.getElementById('waveStatusBadge');
-            badge.textContent = `Status: ${category}`;
-            badge.style.background = theme.bg;
-            badge.style.color = theme.text;
-            badge.style.borderColor = theme.border;
-            document.getElementById('waveSeaStateText').textContent = theme.desc;
+            const seaState = document.getElementById('waveSeaStateText');
+            if (badge) {
+                badge.textContent = `Status: ${category}`;
+                badge.style.background = theme.bg;
+                badge.style.color = theme.text;
+                badge.style.borderColor = theme.border;
+            }
+            if (seaState) {
+                seaState.textContent = theme.desc;
+                seaState.style.background = theme.bg;
+                seaState.style.color = theme.text;
+                seaState.style.borderColor = theme.border;
+            }
 
-            // Plot seri Hs dari ThingSpeak, dengan tampilan SVG asli tetap dipertahankan.
+            // Seri sudah diurutkan dari waktu terlama ke terbaru oleh backend.
             const pointsData = (Array.isArray(series) ? series : [])
-                .filter(point => point && Number.isFinite(Number(point.hs)))
+                .filter(point => point && point.hs !== null && point.hs !== undefined && point.hs !== '' && Number.isFinite(Number(point.hs)))
                 .slice(-100);
             const line = document.getElementById('waveLinePath');
             const area = document.getElementById('waveAreaPath');
             const dot = document.getElementById('wavePeakDot');
+            const gradientStops = document.querySelectorAll('#waveFillGrad stop');
+            gradientStops.forEach((stop, index) => {
+                stop.setAttribute('stop-color', theme.color);
+                stop.setAttribute('stop-opacity', index === 0 ? '0.28' : '0.02');
+            });
 
-            if (pointsData.length > 0) {
-                const width = 320;
-                const top = 7;
-                const bottom = 70;
+            const formatChartTime = (value) => {
+                const date = value ? new Date(value) : null;
+                if (!date || Number.isNaN(date.getTime())) return '—';
+                return date.toLocaleString('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    day: '2-digit',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                });
+            };
+
+            if (line && area && dot && pointsData.length > 0) {
+                const left = 14;
+                const right = 626;
+                const top = 12;
+                const bottom = 112;
                 const maxHs = Math.max(1.25, ...pointsData.map(point => Number(point.hs))) * 1.12;
                 const points = pointsData.map((point, index) => {
-                    const x = pointsData.length === 1 ? width : (index / (pointsData.length - 1)) * width;
+                    const x = pointsData.length === 1
+                        ? (left + right) / 2
+                        : left + (index / (pointsData.length - 1)) * (right - left);
                     const y = bottom - (Number(point.hs) / maxHs) * (bottom - top);
                     return { x, y };
                 });
@@ -1371,17 +1462,22 @@
 
                 line.setAttribute('d', pathData);
                 line.setAttribute('stroke', theme.color);
-                area.setAttribute('d', `${pathData} L320,76 L0,76 Z`);
+                area.setAttribute('d', `${pathData} L${right},118 L${left},118 Z`);
                 const lastPoint = points[points.length - 1];
                 dot.setAttribute('cx', lastPoint.x.toFixed(1));
                 dot.setAttribute('cy', lastPoint.y.toFixed(1));
                 dot.setAttribute('fill', theme.color);
                 dot.style.display = 'block';
             } else {
-                line.setAttribute('d', '');
-                area.setAttribute('d', '');
-                dot.style.display = 'none';
+                if (line) line.setAttribute('d', '');
+                if (area) area.setAttribute('d', '');
+                if (dot) dot.style.display = 'none';
             }
+
+            const fromLabel = document.getElementById('waveChartFrom');
+            const toLabel = document.getElementById('waveChartTo');
+            if (fromLabel) fromLabel.textContent = pointsData.length ? formatChartTime(pointsData[0].time) : 'Data terlama';
+            if (toLabel) toLabel.textContent = pointsData.length ? formatChartTime(pointsData[pointsData.length - 1].time) : 'Data terbaru';
 
             document.querySelectorAll('.wave-legend-row').forEach((row) => {
                 const isMatch = row.dataset.waveCat === category;
@@ -1397,7 +1493,6 @@
                 }
             });
         };
-
         window.renderTideChart(null, 'today');
     </script>
     <script src="script.js"></script>
