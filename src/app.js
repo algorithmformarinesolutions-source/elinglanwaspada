@@ -6,6 +6,7 @@ const path = require("path");
 const tideRoutes = require("./routes/tideRoutes");
 const climateRoutes = require("./routes/climateRoutes");
 const weatherRoutes = require("./routes/weatherRoutes");
+const waveRoutes = require("./routes/waveRoutes");
 
 const app = express();
 
@@ -28,5 +29,6 @@ app.get("/", (req, res) => {
 app.use("/tide", tideRoutes);
 app.use("/climate", climateRoutes);
 app.use("/weather", weatherRoutes);
+app.use("/wave", waveRoutes);
 
 module.exports = app;
