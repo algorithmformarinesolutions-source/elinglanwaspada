@@ -38,22 +38,34 @@ function estimateWave(windSpeedMs, fetchMeter, durationHours) {
   };
 }
 
+function parseFeedNumber(value) {
+  if (value === null || value === undefined || String(value).trim() === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
 function buildWaveSeries(feeds, fetchMeter, durationHours) {
-  return (feeds || [])
+  if (!Array.isArray(feeds)) return [];
+
+  return feeds
     .map((feed) => {
-      const windSpeedMs = Number(feed.field1);
-      const timestamp = feed.created_at;
-      if (!timestamp || !Number.isFinite(windSpeedMs) || windSpeedMs < 0) return null;
+      if (!feed || !feed.created_at) return null;
+
+      const timestampMs = new Date(feed.created_at).getTime();
+      const windSpeedMs = parseFeedNumber(feed.field1);
+      // field1 pada channel weather adalah kecepatan angin dalam m/s.
+      // Nilai kosong/tidak valid harus diabaikan, bukan dianggap sebagai 0 m/s.
+      if (!Number.isFinite(timestampMs) || windSpeedMs === null || windSpeedMs < 0) return null;
 
       const estimate = estimateWave(windSpeedMs, fetchMeter, durationHours);
       if (!estimate) return null;
 
-      const direction = feed.field2 == null || feed.field2 === "" ? null : Number(feed.field2);
+      const direction = parseFeedNumber(feed.field2);
       return {
-        time: timestamp,
+        time: new Date(timestampMs).toISOString(),
         windSpeedMs: Number(windSpeedMs.toFixed(3)),
         windSpeedKmh: Number((windSpeedMs * 3.6).toFixed(2)),
-        windDirection: Number.isFinite(direction) ? direction : null,
+        windDirection: direction !== null && direction >= 0 && direction <= 360 ? direction : null,
         hs: Number(estimate.hs.toFixed(3)),
         ts: Number(estimate.ts.toFixed(3)),
         condition: estimate.condition,
@@ -69,7 +81,7 @@ async function getWaveCondition(results = 100) {
   const weatherData = await getWeather(results);
   const fetchMeter = positiveSetting("FETCH_METER", DEFAULT_FETCH_METER);
   const durationHours = positiveSetting("DURATION_HOURS", DEFAULT_DURATION_HOURS);
-  const series = buildWaveSeries(weatherData.feeds, fetchMeter, durationHours);
+  const series = buildWaveSeries(weatherData && weatherData.feeds, fetchMeter, durationHours);
 
   if (!series.length) {
     throw new Error("Feed ThingSpeak tidak memiliki data kecepatan angin valid pada field1.");
@@ -86,4 +98,4 @@ async function getWaveCondition(results = 100) {
   };
 }
 
-module.exports = { estimateWave, getWaveCondition };
+module.exports = { estimateWave, buildWaveSeries, getWaveCondition };

@@ -193,28 +193,7 @@ async function loadWeather() {
             setClassIfExists("rainTrend", "metric-trend trend-stabil");
         }
 
-        // Estimasi gelombang dihitung backend dengan metode SMB/CERC.
-        // Jika endpoint gelombang gagal, jangan mengganti hasilnya dengan rumus perkiraan frontend.
-        try {
-            const waveResponse = await fetch(`${API_BASE}/wave`, { cache: "no-store" });
-            if (!waveResponse.ok) throw new Error(`HTTP ${waveResponse.status}`);
-            const waveData = await waveResponse.json();
-
-            if (typeof window.updateWaveCondition === "function") {
-                window.updateWaveCondition({
-                    hs: Number(waveData.hs),
-                    ts: Number(waveData.ts),
-                    windKmh: Number(waveData.windSpeedKmh),
-                    status: waveData.status,
-                    time: waveData.time,
-                    condition: waveData.condition
-                });
-            }
-        } catch (waveError) {
-            console.error("Gagal mengambil estimasi gelombang SMB/CERC:", waveError);
-            setTextIfExists("waveSeaStateText", "Data estimasi gelombang tidak tersedia");
-            setTextIfExists("waveStatusBadge", "Status: Tidak tersedia");
-        }
+        // Data gelombang dimuat terpisah dari endpoint /wave.
 
     } catch (error) {
         console.error("Gagal mengambil data weather:", error);
@@ -226,6 +205,53 @@ async function loadWeather() {
         setTextIfExists("rainTrend", "Gagal memuat data hujan");
         setTextIfExists("windDirectionText", "Gagal memuat arah angin");
         setTextIfExists("windDirectionNote", "Data arah angin tidak tersedia");
+    }
+}
+
+// ============================================================
+// ESTIMASI GELOMBANG SMB/CERC — DATA THINGSPEAK
+// ============================================================
+
+async function loadWave() {
+    try {
+        const response = await fetch(`${API_BASE}/wave`, { cache: "no-store" });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(data.detail || data.message || `HTTP ${response.status}`);
+        }
+
+        const hs = Number(data.hs);
+        const ts = Number(data.ts);
+        if (!Number.isFinite(hs) || !Number.isFinite(ts)) {
+            throw new Error("Respons backend tidak memuat nilai Hs dan Ts yang valid.");
+        }
+
+        if (typeof window.updateWaveCondition === "function") {
+            window.updateWaveCondition({
+                hs,
+                ts,
+                windKmh: Number(data.windSpeedKmh),
+                series: Array.isArray(data.series) ? data.series : []
+            });
+        }
+
+        const waveTime = new Date(data.time);
+        if (!Number.isNaN(waveTime.getTime())) {
+            console.info("Data gelombang ThingSpeak diperbarui:", waveTime.toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }));
+        }
+    } catch (error) {
+        console.error("Gagal memuat estimasi gelombang:", error.message);
+        setTextIfExists("hsValue", "—");
+        setTextIfExists("tsValue", "—");
+        setTextIfExists("waveStatusBadge", "Status: Tidak tersedia");
+        setTextIfExists("waveSeaStateText", "Data ThingSpeak tidak tersedia");
+        const line = document.getElementById("waveLinePath");
+        const area = document.getElementById("waveAreaPath");
+        const dot = document.getElementById("wavePeakDot");
+        if (line) line.setAttribute("d", "");
+        if (area) area.setAttribute("d", "");
+        if (dot) dot.style.display = "none";
     }
 }
 
@@ -914,6 +940,7 @@ async function loadTide(range = currentTideRange) {
 loadWeather();
 loadClimate();
 loadTide("today");
+loadWave();
 
 // Tombol Hari Ini dan 7 Hari.
 
@@ -966,7 +993,8 @@ if (refreshButton) {
             await Promise.all([
                 loadWeather(),
                 loadClimate(),
-                loadTide(currentTideRange)
+                loadTide(currentTideRange),
+                loadWave()
             ]);
 
         } finally {
@@ -988,5 +1016,6 @@ setInterval(() => {
     loadWeather();
     loadClimate();
     loadTide(currentTideRange);
+    loadWave();
 
 }, 60000);
