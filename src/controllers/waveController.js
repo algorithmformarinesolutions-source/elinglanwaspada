@@ -2,7 +2,7 @@ const { getWaveCondition } = require("../services/waveService");
 
 async function waveController(req, res) {
   try {
-    const result = await getWaveCondition(100);
+    const result = await getWaveCondition();
     res.set("Cache-Control", "no-store");
     res.json(result);
   } catch (error) {
